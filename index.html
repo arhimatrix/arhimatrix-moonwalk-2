@@ -30,25 +30,38 @@ figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 figcaption{font:400 13px/1.5 var(--mono);color:var(--muted)}
 .shot{border-radius:6px;border:1px solid var(--line);width:100%;height:auto;background:var(--surface)}
 
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,15,22,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+/* top bar: the report series as tabs */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,15,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.nav .wrap{display:flex;gap:18px;align-items:center;padding-block:12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;overflow-x:auto;white-space:nowrap}
-.nav b{color:var(--ink);font-weight:600;margin-right:auto}
-.nav a{color:var(--muted);text-decoration:none}
-.nav a:hover{color:var(--ink)}
-@media (max-width:760px){.nav a{display:none}.nav a.keep{display:inline}}
+.top .wrap{display:flex;align-items:stretch;gap:20px;max-width:none}
+.brand{text-decoration:none;display:flex;align-items:center;gap:10px;font:700 15px var(--display);font-stretch:115%;letter-spacing:.02em;color:var(--ink);white-space:nowrap;padding-block:14px}
+.brand small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 14px 9px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.tab b{font:600 11px var(--mono);letter-spacing:.1em;color:var(--faint)}
+.tab span{font:500 13px var(--body)}
+.tab:hover{color:var(--ink);background:var(--surface)}
+.tab:hover b{color:var(--hot)}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--hot)}
+.tab[aria-current="page"] b{color:var(--hot)}
+@media (max-width:1180px){.tab span{display:none}.tab b{font-size:13px;color:var(--muted)}.tab{padding-inline:11px}}
+@media (max-width:560px){.brand small{display:none}}
 
-/* hero */
-.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.78}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,22,0) 30%,rgba(11,15,22,.55) 62%,var(--bg) 100%),linear-gradient(90deg,rgba(11,15,22,.7) 0%,rgba(11,15,22,0) 60%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-block:120px 56px;display:flex;flex-direction:column;gap:22px}
-.lablogo{width:clamp(140px,15vw,200px);height:auto}
-h1{font-size:clamp(56px,11vw,150px);font-weight:800;font-stretch:125%;line-height:.86;letter-spacing:-.01em}
+/* hero: text left, the column field on the right */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding-block:0}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:28px;padding-block:56px 56px;align-items:center}
+@media (min-width:960px){.hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-block:72px}}
+.hero .copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.hero .art{position:relative;margin:0;justify-self:center;width:100%;max-width:520px}
+.hero .art img{width:100%;height:auto;border-radius:6px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.hero .art figcaption{position:absolute;left:14px;bottom:10px}
+.lablogo{width:clamp(140px,15vw,190px);height:auto}
+h1{font-size:clamp(54px,8.6vw,124px);font-weight:800;font-stretch:125%;line-height:.88;letter-spacing:-.01em}
 h1 span{display:block;font-size:.3em;font-stretch:110%;font-weight:700;color:var(--hot);letter-spacing:.02em;margin-bottom:.35em}
-.lede{font-size:clamp(19px,2.1vw,24px);line-height:1.45;max-width:38ch;font-weight:300}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:36ch;font-weight:300}
 .byline{font:400 13px/1.5 var(--mono);color:var(--muted)}
+.hero .numbers{grid-column:1/-1}
 
 /* numbers */
 .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
@@ -121,19 +134,30 @@ footer{border-top:1px solid var(--line);padding-block:36px 56px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font:400 13px/1.6 var(--mono);color:var(--muted)}
 </style>
 
-<nav class="nav" aria-label="Sections"><div class="wrap">
-<b>Moonwalk 2.0</b>
-<a href="#premise">Premise</a><a href="#block">Block</a><a href="#stand">Self-support</a><a href="#structures">Structures</a><a href="#robots">Robots</a><a href="#plugin">Plugin</a><a href="#loop">Loop</a><a class="keep" href="#reports">Reports</a>
-</div></nav>
+<header class="top"><div class="wrap">
+<a class="brand" href="#">Moonwalk 2.0 <small>Reports</small></a>
+<nav class="tabs" aria-label="Moonwalk 2.0 reports">
+<a class="tab" href="#" aria-current="page"><b>ALL</b><span>Overview</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_01/"><b>01</b><span>The vision</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_02/"><b>02</b><span>Site and pavement</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_03/"><b>03</b><span>One block to a settlement</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_04/"><b>04</b><span>Plan to robot</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_05/"><b>05</b><span>Does it stand?</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_06/"><b>06</b><span>Crews, no lift</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_07/"><b>07</b><span>The planner as a tool</span></a>
+<a class="tab" href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_08/"><b>08</b><span>The loop closes</span></a>
+</nav>
+</div></header>
 
-<header class="hero">
-<img src="img/hero.jpg" alt="A hexagonal-block dome on a paved landing pad on the lunar surface, with the Earth above the horizon">
-<div class="wrap">
+<section class="hero" aria-label="Introduction"><div class="wrap">
+<div class="copy">
 <img class="lablogo" src="img/srl_logo.png" alt="Space Robotics Lab, Tohoku University">
 <p class="eyebrow">Space Robotics Lab · Tohoku University · September–November 2026</p>
 <h1><span>The project in one page</span>Moonwalk 2.0</h1>
 <p class="lede">Robots build the Moon base before people arrive. One regolith block, three structures, crews of two robots, and a Grasshopper plugin that plans the construction and validates it in Isaac Sim.</p>
 <p class="byline">Nina Velimirović · hosted by Prof. Kazuya Yoshida</p>
+</div>
+<figure class="art"><img src="img/field.jpg" alt="Render of a field of honeycomb power columns built from the hexagonal block family on the lunar surface"></figure>
 <div class="numbers" aria-label="The project in numbers">
 <div><b>1</b><span>block family for everything</span></div>
 <div><b>3</b><span>structures: pad, dome, power column</span></div>
@@ -141,8 +165,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div><b>450/450</b><span>column elements held in physics</span></div>
 <div><b>8</b><span>reports, linked below</span></div>
 </div>
-</div>
-</header>
+</div></section>
 
 <main>
 <section id="premise"><div class="wrap">
@@ -157,10 +180,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div>
 <div class="row flip" style="margin-top:40px">
 <div class="text">
-<p>Report 03 took the idea to the scale of a settlement: the same block grows into walls, domes, habitat vaults with docking ports, and fields of power columns.</p>
+<p>Report 03 took the idea to the scale of a settlement: the same block grows into walls, domes, habitat vaults with docking ports, and fields of power columns. Inside, the shells become living space.</p>
 <p class="note">Vision renders, Report 03</p>
 </div>
-<figure><img class="shot" src="img/vault.jpg" alt="Render of a habitat vault shell of hexagonal blocks with a docking port, Earth above" loading="lazy"><figcaption>A habitat vault from the block family, with a docking port for a plug-in module.</figcaption></figure>
+<figure><img class="shot" src="img/interior.jpg" alt="Render of the interior of a habitat shell: soft curved walls and seating" loading="lazy"><figcaption>Inside a habitat shell: the space people move into once the robots have finished the shell.</figcaption></figure>
 </div>
 </div></section>
 
@@ -214,7 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <h3>Dome</h3>
 <dl><dt>Blocks</dt><dd>194 in 16 rings</dd><dt>Size</dt><dd>crown 1.65 m, with a door</dd><dt>Crew</dt><dd>Dragon outside, tricycle inside</dd><dt>Time</dt><dd>about 1.5 h, 3.3× faster than one robot</dd></dl>
 <p>A robot-scale test of a habitat shell. The same definition makes an 8 m shell of 265 blocks at habitat scale.</p></article>
-<article class="struct"><div class="pic"><img src="img/field.jpg" alt="Render of a field of honeycomb power columns on the lunar surface" loading="lazy"></div>
+<article class="struct"><div class="pic"><img src="img/column_geo.jpg" alt="The power column: a tapering honeycomb of hexagonal frames with solar panels" loading="lazy" style="object-fit:contain"></div>
 <h3>Power column</h3>
 <dl><dt>Elements</dt><dd>450: 230 frames + 220 panels</dd><dt>Height</dt><dd>2.2 m, no lift</dd><dt>Power</dt><dd>≈1.3 kW per column in sun</dd><dt>Time</dt><dd>2.7 h with Dragon + tricycle</dd></dl>
 <p>Solar panels on vertical columns catch the low south-pole sun. Sized as roughly one column per working robot until the MoonBot power figures are measured.</p></article>
@@ -278,20 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </ul>
 </div></section>
 
-<section id="reports"><div class="wrap">
-<div class="head"><p class="eyebrow">The eight reports</p><h2>The full story, step by step</h2>
-<p>Each report answered one question and handed its answer to the next.</p></div>
-<nav class="reports" aria-label="Reports">
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_01/"><span class="n">01</span><span class="t">The vision</span><span class="q">What should robots build before the crew arrives?</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_02/"><span class="n">02</span><span class="t">The site and the pavement</span><span class="q">Where, and on what ground?</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_03/"><span class="n">03</span><span class="t">From one block to a settlement</span><span class="q">Can one block build everything?</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_04/"><span class="n">04</span><span class="t">From the plan to the robot</span><span class="q">What does the robot do, block by block?</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_05/"><span class="n">05</span><span class="t">Does it stand while you build it?</span><span class="q">Physics, stage by stage.</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_06/"><span class="n">06</span><span class="t">Crews and the column with no lift</span><span class="q">How fast with two robots, how high with none?</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_07/"><span class="n">07</span><span class="t">The planner becomes a tool</span><span class="q">Can anyone drive it?</span></a>
-<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_08/"><span class="n">08</span><span class="t">The loop closes</span><span class="q">Does the result change the design?</span></a>
-</nav>
-</div></section>
+
 </main>
 
 <footer><div class="wrap">
