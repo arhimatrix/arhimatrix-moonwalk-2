@@ -1,0 +1,300 @@
+<title>Moonwalk 2.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Moonwalk 2.0 in one page: one regolith block family, self-supporting construction, three structures, MoonBot crews, and the Grasshopper plugin that plans and validates robotic construction on the Moon.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the Moonwalk report series (dark single column, Archivo + Plex), organised by concept.
+   A full-bleed hero, then alternating text/figure rows, then the report index. Deliberately dark-only, like Reports 01–08. */
+:root{
+  --bg:#0B0F16; --surface:#131923; --ink:#E6E4DE; --muted:#A0A7B3; --faint:#6E7582; --line:#232A37;
+  --hot:#E88A6F; --blue:#7C9CF2; --green:#5FB37C; --red:#D9443A;
+  --display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+p{margin:0;max-width:64ch}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
+.note{font:400 13px/1.55 var(--mono);color:var(--muted)}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+figcaption{font:400 13px/1.5 var(--mono);color:var(--muted)}
+.shot{border-radius:6px;border:1px solid var(--line);width:100%;height:auto;background:var(--surface)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,15,22,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;gap:18px;align-items:center;padding-block:12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;overflow-x:auto;white-space:nowrap}
+.nav b{color:var(--ink);font-weight:600;margin-right:auto}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+@media (max-width:760px){.nav a{display:none}.nav a.keep{display:inline}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.78}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,22,0) 30%,rgba(11,15,22,.55) 62%,var(--bg) 100%),linear-gradient(90deg,rgba(11,15,22,.7) 0%,rgba(11,15,22,0) 60%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:120px 56px;display:flex;flex-direction:column;gap:22px}
+.lablogo{width:clamp(140px,15vw,200px);height:auto}
+h1{font-size:clamp(56px,11vw,150px);font-weight:800;font-stretch:125%;line-height:.86;letter-spacing:-.01em}
+h1 span{display:block;font-size:.3em;font-stretch:110%;font-weight:700;color:var(--hot);letter-spacing:.02em;margin-bottom:.35em}
+.lede{font-size:clamp(19px,2.1vw,24px);line-height:1.45;max-width:38ch;font-weight:300}
+.byline{font:400 13px/1.5 var(--mono);color:var(--muted)}
+
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.numbers div{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.numbers b{font:700 clamp(28px,3.4vw,40px)/1 var(--display);font-stretch:115%;color:var(--ink);font-variant-numeric:tabular-nums}
+.numbers span{font:400 13px/1.4 var(--mono);color:var(--muted)}
+
+/* chapters */
+section{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.head h2{font-size:clamp(32px,4.6vw,58px);font-weight:700;font-stretch:112%;line-height:1}
+.head p{font-size:clamp(18px,1.6vw,20px);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+@media (min-width:900px){.row{grid-template-columns:5fr 7fr;gap:48px}.row.flip{grid-template-columns:7fr 5fr}.row.flip > :first-child{order:2}}
+.text{display:flex;flex-direction:column;gap:16px;min-width:0}
+.text p{color:var(--muted)}
+.text p strong{color:var(--ink);font-weight:500}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.facts li{border-left:3px solid var(--hot);padding-left:16px;color:var(--muted);font-size:16px}
+.facts li b{color:var(--ink);font-weight:500;display:block}
+
+/* three answers */
+.answers{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+@media (min-width:820px){.answers{grid-template-columns:repeat(3,1fr)}}
+.answer{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.answer .tag{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.answer h3{font-size:22px;font-weight:700;font-stretch:108%}
+.answer p{color:var(--muted);font-size:15.5px}
+.answer .verdict{font:500 14px/1.45 var(--mono);color:var(--ink);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.t-green{color:var(--green)} .t-hot{color:var(--hot)} .t-blue{color:var(--blue)}
+
+/* structures */
+.structs{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:900px){.structs{grid-template-columns:repeat(3,1fr)}}
+.struct{display:flex;flex-direction:column;gap:14px;min-width:0}
+.struct .pic{aspect-ratio:4/3;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.struct .pic img{width:100%;height:100%;object-fit:cover}
+.struct h3{font-size:26px;font-weight:700;font-stretch:112%}
+.struct dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:400 14px/1.45 var(--mono)}
+.struct dt{color:var(--faint)} .struct dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.struct p{color:var(--muted);font-size:15.5px}
+
+.pair{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:760px){.pair{grid-template-columns:1fr 1fr}}
+.pair .big{font:700 clamp(26px,3vw,36px)/1 var(--display);font-stretch:112%}
+
+/* plan verbs */
+.verbs{display:flex;flex-wrap:wrap;gap:8px}
+.verbs span{font:500 13px var(--mono);border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 10px;color:var(--ink)}
+
+/* loop */
+.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:500 14px var(--mono);color:var(--ink)}
+.loop span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
+.loop i{font-style:normal;color:var(--hot)}
+
+/* open + reports */
+.open{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;margin:0;padding:0}
+@media (min-width:760px){.open{grid-template-columns:1fr 1fr}}
+.open li{border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+.open li b{color:var(--ink);font-weight:500;display:block}
+.reports{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media (min-width:760px){.reports{grid-template-columns:1fr 1fr}}
+.reports a{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:18px 20px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.reports a:hover{background:#18202c}
+.reports .n{grid-row:span 2;font:700 30px/1 var(--display);font-stretch:115%;color:var(--hot);font-variant-numeric:tabular-nums}
+.reports .t{font:600 18px/1.25 var(--display);font-stretch:105%}
+.reports .q{font:400 14px/1.45 var(--body);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:36px 56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font:400 13px/1.6 var(--mono);color:var(--muted)}
+</style>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<b>Moonwalk 2.0</b>
+<a href="#premise">Premise</a><a href="#block">Block</a><a href="#stand">Self-support</a><a href="#structures">Structures</a><a href="#robots">Robots</a><a href="#plugin">Plugin</a><a href="#loop">Loop</a><a class="keep" href="#reports">Reports</a>
+</div></nav>
+
+<header class="hero">
+<img src="img/hero.jpg" alt="A hexagonal-block dome on a paved landing pad on the lunar surface, with the Earth above the horizon">
+<div class="wrap">
+<img class="lablogo" src="img/srl_logo.png" alt="Space Robotics Lab, Tohoku University">
+<p class="eyebrow">Space Robotics Lab · Tohoku University · September–November 2026</p>
+<h1><span>The project in one page</span>Moonwalk 2.0</h1>
+<p class="lede">Robots build the Moon base before people arrive. One regolith block, three structures, crews of two robots, and a Grasshopper plugin that plans the construction and validates it in Isaac Sim.</p>
+<p class="byline">Nina Velimirović · hosted by Prof. Kazuya Yoshida</p>
+<div class="numbers" aria-label="The project in numbers">
+<div><b>1</b><span>block family for everything</span></div>
+<div><b>3</b><span>structures: pad, dome, power column</span></div>
+<div><b>2</b><span>robots per crew, no lift</span></div>
+<div><b>450/450</b><span>column elements held in physics</span></div>
+<div><b>8</b><span>reports, linked below</span></div>
+</div>
+</div>
+</header>
+
+<main>
+<section id="premise"><div class="wrap">
+<div class="head"><p class="eyebrow">The premise</p><h2>Shell first, people later</h2>
+<p>The question behind the whole project: what should robots build on the Moon before the crew arrives?</p></div>
+<div class="row">
+<div class="text">
+<p>The answer is <strong>the outpost’s shell</strong>: a landing pad, power, and protective shells for habitats, all built by robots from local regolith. Systems made on Earth, such as inflatable habitats, logistics modules and panels, plug into that shell later. People arrive at a finished, protected site.</p>
+<p>Everything is planned for one place. <strong>Connecting Ridge</strong>, at 89.46°S, 99°W, between Shackleton and de Gerlache craters, is in sunlight 80–90 % of the year, so solar power is available almost all the time. About 5 km away, the floor of Shackleton never sees the Sun and holds water ice at around 90 K. It lies inside ispace’s 87°S landing band and was chosen from four NASA candidate regions.</p>
+</div>
+<figure><img class="shot" src="img/ridge.jpg" alt="Orbital view of the Shackleton–de Gerlache connecting ridge near the lunar south pole" loading="lazy"><figcaption>The connecting ridge between Shackleton and de Gerlache. Image: NASA LRO.</figcaption></figure>
+</div>
+<div class="row flip" style="margin-top:40px">
+<div class="text">
+<p>Report 03 took the idea to the scale of a settlement: the same block grows into walls, domes, habitat vaults with docking ports, and fields of power columns.</p>
+<p class="note">Vision renders, Report 03</p>
+</div>
+<figure><img class="shot" src="img/vault.jpg" alt="Render of a habitat vault shell of hexagonal blocks with a docking port, Earth above" loading="lazy"><figcaption>A habitat vault from the block family, with a docking port for a plug-in module.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="block"><div class="wrap">
+<div class="head"><p class="eyebrow">One block family</p><h2>One hexagon, five tilts</h2>
+<p>Every structure is built from one dry-jointed, mortar-free block of printed or sintered regolith.</p></div>
+<div class="row">
+<div class="text">
+<p>The block is a hexagon whose six side faces lean <strong>alternately in and out</strong>. One number tells the family apart: the tilt, in five steps from a plain prism at 0° to the faces of a cube standing on its corner at 35.3°. The alternating tilt locks each block between its neighbours, so a pavement or a shell holds by geometry rather than by glue.</p>
+<ul class="facts">
+<li><b>200 mm cube edge · 283 mm across · 100 mm thick</b>About 12 kg of regolith at 2.3 g/cm³, a mass one MoonBot limb can handle in lunar gravity.</li>
+<li><b>One Grasshopper definition</b>Four sliders (radius, thickness, tilt, gap) make the hexagon, tilt it, build the side faces and close the block.</li>
+<li><b>Opened in the centre, it becomes a frame</b>The power column uses the same block as a hexagonal frame holding a solar panel.</li>
+</ul>
+</div>
+<figure><img class="shot" src="img/block_family.jpg" alt="The block family: five hexagonal blocks with side-face tilt from 0 to 35.3 degrees" loading="lazy"><figcaption>The family, steps 0 to 4: tilt 0°, 9°, 18°, 26° and 35.3°.</figcaption></figure>
+</div>
+<figure style="margin-top:32px"><img class="shot" src="img/block_def.jpg" alt="Grasshopper definition of the block: sliders, hexagon, tilt, side lines, ruled surfaces joined into a closed block, volume check" loading="lazy"><figcaption>The block in Grasshopper: inputs → hexagon → tilt → side lines → block → volume.</figcaption></figure>
+</div></section>
+
+<section id="stand"><div class="wrap">
+<div class="head"><p class="eyebrow">Self-supporting construction</p><h2>Does it stand while it is built?</h2>
+<p>A structure that stands when finished may still fall halfway through. So every structure is tested in the order the robots build it.</p></div>
+<div class="row">
+<div class="text">
+<p>In Isaac Sim each block is a real body under <strong>lunar gravity, 1.62 m/s²</strong>, with friction 0.7. Blocks are released one by one in the planned order. Each must stay in its seat when the robot lets go, and so must everything placed before it. At the end the finished structure stands on its own for 20 seconds and every block is measured.</p>
+<p>The three structures gave three different answers. Together they turn connectors into a design decision: <strong>dry where the geometry holds, temporary where only the build needs help, permanent where the finished form needs it.</strong></p>
+</div>
+<figure><img class="shot" src="img/dome_colours.jpg" alt="The dome in four Rhino views coloured by movement: red on the door side and crown, yellow and green at the base" loading="lazy"><figcaption>The dome after the staples are removed, coloured by how far each block moved. Green under 5 mm, red fell.</figcaption></figure>
+</div>
+<div class="answers" style="margin-top:36px">
+<div class="answer"><p class="tag t-green">Pad · dry-stacked</p><h3>Holds by geometry alone</h3><p>The graded pad stands at every one of its 283 build stages with no connectors at all.</p><p class="verdict">Dry joints are enough.</p></div>
+<div class="answer"><p class="tag t-hot">Dome · temporary staples</p><h3>Buildable, but not yet self-supporting</h3><p>Partial rings slide without help, so staples tie each block to its neighbours during the build: 0.0 mm movement throughout. With the staples removed, the door breaks the rings and 73 of 194 blocks fall. With permanent pins, all 194 stay within 5 mm.</p><p class="verdict">Next: a door frame, and pins only where the colours are red.</p></div>
+<div class="answer"><p class="tag t-blue">Column · permanent pins</p><h3>Needs its connectors</h3><p>A hexagonal frame standing on the edges of the two below it tips over when dry. With frames pinned to their neighbours, the full column was validated: 450 of 450 elements within 5 mm after 20 seconds, none fell.</p><p class="verdict">Pins are part of the design.</p></div>
+</div>
+<div class="pair" style="margin-top:32px">
+<figure><img class="shot" src="img/dome_staples.jpg" alt="Isaac Sim: dome after temporary staples are removed, door side and crown fallen" loading="lazy"><figcaption><span class="t-hot">Staples removed:</span> 73 of 194 fell.</figcaption></figure>
+<figure><img class="shot" src="img/dome_pins.jpg" alt="Isaac Sim: dome with permanent pins, every block in its seat" loading="lazy"><figcaption><span class="t-green">Permanent pins:</span> 194 of 194 held.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="structures"><div class="wrap">
+<div class="head"><p class="eyebrow">Three structures</p><h2>A pad, a dome, a power column</h2>
+<p>The first pieces of the shell, each planned for a crew of two robots and validated in Isaac Sim.</p></div>
+<div class="structs">
+<article class="struct"><div class="pic"><img src="img/pad_isaac.jpg" alt="Isaac Sim: two Dragon robots at their stock yards on south-pole terrain, building the graded pad" loading="lazy"></div>
+<h3>Landing pad</h3>
+<dl><dt>Blocks</dt><dd>283 in 11 rings, 3 m radius</dd><dt>Edge</dt><dd>tilt graded to 35.3° in 3 steps</dd><dt>Crew</dt><dd>2 Dragons, centre outwards</dd><dt>Time</dt><dd>3.89 h, 2.5× faster than one robot</dd></dl>
+<p>The first thing to build: a paved surface that keeps lander dust down. Flat in the middle, graded at the edge.</p></article>
+<article class="struct"><div class="pic"><img src="img/dome_geo.jpg" alt="The robot-scale dome of 194 hexagonal blocks with a door opening" loading="lazy" style="object-fit:contain"></div>
+<h3>Dome</h3>
+<dl><dt>Blocks</dt><dd>194 in 16 rings</dd><dt>Size</dt><dd>crown 1.65 m, with a door</dd><dt>Crew</dt><dd>Dragon outside, tricycle inside</dd><dt>Time</dt><dd>about 1.5 h, 3.3× faster than one robot</dd></dl>
+<p>A robot-scale test of a habitat shell. The same definition makes an 8 m shell of 265 blocks at habitat scale.</p></article>
+<article class="struct"><div class="pic"><img src="img/field.jpg" alt="Render of a field of honeycomb power columns on the lunar surface" loading="lazy"></div>
+<h3>Power column</h3>
+<dl><dt>Elements</dt><dd>450: 230 frames + 220 panels</dd><dt>Height</dt><dd>2.2 m, no lift</dd><dt>Power</dt><dd>≈1.3 kW per column in sun</dd><dt>Time</dt><dd>2.7 h with Dragon + tricycle</dd></dl>
+<p>Solar panels on vertical columns catch the low south-pole sun. Sized as roughly one column per working robot until the MoonBot power figures are measured.</p></article>
+</div>
+</div></section>
+
+<section id="robots"><div class="wrap">
+<div class="head"><p class="eyebrow">The robots</p><h2>Two robots instead of a lift</h2>
+<p>The lab’s modular MoonBot, in two configurations, working as a crew.</p></div>
+<div class="row">
+<div class="text">
+<ul class="facts">
+<li><b>Dragon</b>A wheeled base with an arm. It reaches frame centres up to about 1.1 m from the ground, works from the stock yard, and carries blocks.</li>
+<li><b>Tricycle</b>The same modules, reconfigured: three limbs become wheeled legs and the fourth becomes the arm. Its body rises from 0.8 to 1.3 m, so its reach grows to 2.13 m.</li>
+<li><b>The hand-over rule</b>The robot that can reach the stock passes the block to the robot that can reach the seat. On the dome the Dragon hands 113 blocks in through the door; on the column it holds each frame out at about 1.07 m for the tall tricycle.</li>
+</ul>
+<p>One Dragon alone would need a lift for the column. Two robots need none: <strong>the second robot replaces the lift.</strong></p>
+</div>
+<figure><img class="shot" src="img/tricycle.jpg" alt="The MoonBot modules reconfigured as a tricycle with an arm" loading="lazy"><figcaption>The MoonBot reconfigured as a tricycle.</figcaption></figure>
+</div>
+<figure style="margin-top:32px"><img class="shot" src="img/fig_dome.jpg" alt="Dome construction plan: the Dragon builds the lower rings from outside, then hands blocks through the door to the tricycle inside" loading="lazy"><figcaption>The dome plan. Orange is the Dragon, blue the tricycle.</figcaption></figure>
+</div></section>
+
+<section id="plugin"><div class="wrap">
+<div class="head"><p class="eyebrow">The plugin</p><h2>Any design in, a buildable plan out</h2>
+<p>Moonwalk is a Rhino 8 and Grasshopper plugin. It plans multi-robot construction inside the design software.</p></div>
+<div class="row">
+<div class="text">
+<p>The plugin does not care where the geometry comes from. Each element only needs <strong>a seat, a shape, and the elements it rests on.</strong> From that the planner decides who places it, from which station, along which insertion path, after which neighbours, and how the robots wait for each other. Any design described this way becomes a buildable, intentional plan. Change a slider and a new plan follows, so design and construction are decided together.</p>
+<p>The output is <strong>operations, not motion paths</strong>, written to one plan file with eight verbs:</p>
+<div class="verbs"><span>DRIVE</span><span>TURN</span><span>ARM_JOINTS</span><span>ARM_LINE</span><span>GRIP</span><span>HOLD</span><span>WAIT</span><span>SIGNAL</span></div>
+<p>Robots coordinate through signals such as “block 37 is set”, with no shared clock. Isaac Sim and the real robot each plan their own exact motion from the same file. Planning runs in the background: the pad plan takes 4 minutes and has 10,942 operations, with no unreachable blocks, no clashes and no inverse-kinematics misses.</p>
+</div>
+<figure><img class="shot" src="img/canvas.jpg" alt="The Moonwalk Grasshopper canvas: load plan, plan preview, Isaac export, physics read-back and background plan jobs" loading="lazy"><figcaption>The Moonwalk canvas in Grasshopper.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="loop"><div class="wrap">
+<div class="head"><p class="eyebrow">The loop</p><h2>Grasshopper plans, Motion Stack moves, Isaac Sim validates</h2>
+<p>The results of a simulation come back into the design and change it.</p></div>
+<div class="loop" aria-label="The design loop"><span>Design</span><i>→</i><span>Plan</span><i>→</i><span>Validate in Isaac Sim</span><i>→</i><span>Read back as colours</span><i>→</i><span>Revise</span></div>
+<div class="row" style="margin-top:32px">
+<div class="text">
+<p><strong>The plan transfers one to one.</strong> The pad plan from Grasshopper, played in Isaac Sim on NASA terrain of the south pole, takes 13,998 s of robot time: exactly the 3.89 h the plugin planned.</p>
+<p><strong>The physics changes the design.</strong> The dome test showed something no kinematic plan could: the door breaks the rings. The colours point to where connectors or a door frame are needed, and the revised dome goes round the loop again.</p>
+<p><strong>The same plan file can drive the real robot</strong> through ROS 2 Motion Stack, which is the next step.</p>
+</div>
+<figure><img class="shot" src="img/fig_column.jpg" alt="Column construction plan: the Dragon sets the lower part, the tall tricycle finishes the top" loading="lazy"><figcaption>The column plan, Dragon then tricycle, no lift.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="open"><div class="wrap">
+<div class="head"><p class="eyebrow">What is open</p><h2>Next steps</h2></div>
+<ul class="open">
+<li><b>Door frame for the dome</b>A frame that carries the rings around the opening, with pins only where the colours were red, then validate again.</li>
+<li><b>The pad in physics</b>Run the pad plan made in the plugin through the same physics validation.</li>
+<li><b>Robots in the physics</b>Loads, tipping and grip of the robots themselves, not only the structure.</li>
+<li><b>One real operation on the Dragon</b>The same plan file through ROS 2 Motion Stack, with measured timing fed back into the plan.</li>
+<li><b>Carry paths at the dome crown</b>A sampling-based motion planner for the tricycle’s last blocks inside the dome.</li>
+<li><b>The paper</b>“Grasshopper plans, Motion Stack moves, Isaac Sim validates”: the plugin, the method and these results.</li>
+</ul>
+</div></section>
+
+<section id="reports"><div class="wrap">
+<div class="head"><p class="eyebrow">The eight reports</p><h2>The full story, step by step</h2>
+<p>Each report answered one question and handed its answer to the next.</p></div>
+<nav class="reports" aria-label="Reports">
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_01/"><span class="n">01</span><span class="t">The vision</span><span class="q">What should robots build before the crew arrives?</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_02/"><span class="n">02</span><span class="t">The site and the pavement</span><span class="q">Where, and on what ground?</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_03/"><span class="n">03</span><span class="t">From one block to a settlement</span><span class="q">Can one block build everything?</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_04/"><span class="n">04</span><span class="t">From the plan to the robot</span><span class="q">What does the robot do, block by block?</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_05/"><span class="n">05</span><span class="t">Does it stand while you build it?</span><span class="q">Physics, stage by stage.</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_06/"><span class="n">06</span><span class="t">Crews and the column with no lift</span><span class="q">How fast with two robots, how high with none?</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_07/"><span class="n">07</span><span class="t">The planner becomes a tool</span><span class="q">Can anyone drive it?</span></a>
+<a href="https://arhimatrix.github.io/arhimatrix-moonwalk-2-rep_08/"><span class="n">08</span><span class="t">The loop closes</span><span class="q">Does the result change the design?</span></a>
+</nav>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>Moonwalk 2.0 · Nina Velimirović</span>
+<span>Space Robotics Lab, Tohoku University · research stay hosted by Prof. Kazuya Yoshida · 2026</span>
+</div></footer>
